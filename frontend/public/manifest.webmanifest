@@ -1,0 +1,16 @@
+{
+  "name": "AuraMatch",
+  "short_name": "AuraMatch",
+  "description": "Sadece işinizi değil, auranızı da match'liyorsunuz.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
