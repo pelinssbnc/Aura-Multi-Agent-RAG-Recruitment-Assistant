@@ -1,71 +1,67 @@
-# AuraMatch
+# Aura — Multi-Agent RAG İşe Alım Asistanı
 
-**Sadece işinizi değil, auranızı da match'liyorsunuz.**
+Aura, aday CV'lerini iş ilanlarıyla karşılaştırarak yapılandırılmış uyumluluk değerlendirmeleri üreten uçtan uca bir **Multi-Agent Retrieval-Augmented Generation (RAG)** sistemidir.
 
-Çok ajanlı RAG tabanlı aday–ilan eşleştirme uygulaması.
+**Python, FastAPI, LangChain, LangGraph ve ChromaDB** kullanılarak geliştirilen Aura; gereksinimleri analiz etmek, semantik arama ile ilgili bağlamı çekmek ve modüler bir REST API üzerinden açıklanabilir aday raporları sunmak için uzmanlaşmış agent'ları orkestre eder.
 
-## Özellikler
+---
 
-- **Bulut mod:** Gemini ile derin analiz (GOOGLE_API_KEY gerekir)
-- **Çevrimdışı mod:** İnternet/API olmadan yerel embedding (Chroma + MiniLM) ve kural tabanlı skorlama
-- PDF yükleme, vektör indeksleme, skor ve mülakat sorusu üretimi
+## Mimari Genel Bakış
 
-## Kurulum
+Aura, işe alım değerlendirme sürecini **LangGraph** iş akışı üzerinden koordine edilen uzmanlaşmış agent'lara böler:
 
-### Backend
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+```mermaid
+flowchart TD
+    Client["İstemci / FastAPI REST API"] --> Workflow["LangGraph Orkestrasyonu"]
+    Workflow --> CVAgent["CV Analiz Agent'ı"]
+    Workflow --> JDAgent["İş İlanı Analiz Agent'ı"]
+    CVAgent --> Chroma[("ChromaDB Vektör Veritabanı")]
+    JDAgent --> Chroma
+    Chroma --> MatchAgent["Eşleştirme Agent'ı"]
+    MatchAgent --> Report["Yapılandırılmış Değerlendirme Raporu"]
 ```
 
-`.env` örneği:
+### Uzmanlaşmış Agent'lar
+- **CV Agent:** Aday profillerini, teknik yetkinlikleri ve iş deneyimlerini CV metinlerinden ayrıştırıp yapılandırır.
+- **Job Description (İş İlanı) Agent:** İş ilanlarındaki temel gereksinimleri, sorumlulukları ve aranan nitelikleri çıkarır.
+- **Matching Agent:** **ChromaDB** üzerinden semantik arama ile elde edilen bağlamı LLM tabanlı muhakeme ile birleştirerek adayı ilanla karşılaştırır ve yapılandırılmış değerlendirme raporu üretir.
 
-```env
-GOOGLE_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.0-flash
-# FORCE_OFFLINE=true     # sadece API kullanmayacaksanız açın
-LOG_LEVEL=INFO
+---
+
+## Temel Özellikler
+
+- **Multi-Agent Orkestrasyonu:** LangGraph ve LangChain ile tasarlanmış modüler agent akışı.
+- **Semantik Arama ve RAG:** ChromaDB tabanlı doküman indeksleme ve bağlam getirme (retrieval).
+- **Yapılandırılmış Aday Raporları:** Uyumluluk skoru, güçlü yönler ve eksik yetkinlik (skill gap) analizleri üretir.
+- **Modüler REST API:** Doküman işleme ve yapay zekâ destekli değerlendirme akışları için FastAPI endpoint'leri sunar.
+
+---
+
+## Kullanılan Teknolojiler
+
+- **Programlama Dili:** Python
+- **API & Backend:** FastAPI, REST APIs
+- **LLM & Agent Framework'leri:** LangChain, LangGraph
+- **Vektör Veritabanı:** ChromaDB
+- **Yöntemler:** Retrieval-Augmented Generation (RAG), Prompt Engineering, Multi-Agent Systems
+
+
+---
+
 ```
 
-`GOOGLE_API_KEY` tanımlıysa eşleştirme ve **mülakat soruları** Gemini ile üretilir. `FORCE_OFFLINE=true` ise şablon sorulara düşer.
+---
 
-```bash
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+## Geliştirme Planı (Roadmap)
 
-### Frontend
+- Prompt ve eşleştirme tutarlılığını ölçen otomatik değerlendirme (eval) testlerinin eklenmesi
+- Token kullanımı, gecikme süresi ve çalıştırma başına maliyet metriklerinin takip edilmesi
+- Doküman ayrıştırma desteğinin ve harici tool/MCP entegrasyonlarının genişletilmesi
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+---
 
-İsteğe bağlı: `frontend/.env`
+## Geliştirici
 
-```env
-VITE_API_URL=http://127.0.0.1:8000
-```
-
-## Sorun giderme
-
-**PDF yüklerken 500 / “dimension 3072 vs 384”:** Daha önce Gemini ile indekslenmiş Chroma verisi, çevrimdışı moddaki yerel embedding ile uyuşmuyor. Backend yeniden başlayınca koleksiyonlar otomatik sıfırlanır; gerekirse `backend/database` klasörünü silip backend’i tekrar çalıştırın.
-
-## Çevrimdışı kullanım
-
-1. Backend’i yerelde çalıştırın (`uvicorn`).
-2. `GOOGLE_API_KEY` tanımlamayın veya `FORCE_OFFLINE=true` kullanın.
-3. İlk çalıştırmada yerel embedding modeli indirilebilir; sonrasında ağ olmadan devam eder.
-4. Üretim build’inde (`npm run build`) service worker arayüz kabuğunu önbelleğe alır; analiz yine yerel API üzerinden yapılır.
-
-## API
-
-| Endpoint | Açıklama |
-|----------|----------|
-| `GET /health` | Durum ve `analysis_mode` (`cloud` / `offline`) |
-| `POST /upload/cv` | CV PDF |
-| `POST /upload/job` | İlan PDF |
-| `POST /analyze/match` | Eşleştirme raporu |
+**Pelin Su Sabancı**  
+- GitHub: [github.com/pelinssbnc](https://github.com/pelinssbnc)  
+- LinkedIn: [linkedin.com/in/pelinssabanci](https://linkedin.com/in/pelinssabanci)
