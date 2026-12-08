@@ -48,10 +48,6 @@ flowchart TD
 
 ---
 
-```
-
----
-
 ## Geliştirme Planı (Roadmap)
 
 - Prompt ve eşleştirme tutarlılığını ölçen otomatik değerlendirme (eval) testlerinin eklenmesi
