@@ -48,16 +48,7 @@ flowchart TD
 
 ---
 
-## Geliştirme Planı (Roadmap)
-
-- Prompt ve eşleştirme tutarlılığını ölçen otomatik değerlendirme (eval) testlerinin eklenmesi
-- Token kullanımı, gecikme süresi ve çalıştırma başına maliyet metriklerinin takip edilmesi
-- Doküman ayrıştırma desteğinin ve harici tool/MCP entegrasyonlarının genişletilmesi
-
----
-
 ## Geliştirici
 
 **Pelin Su Sabancı**  
-- GitHub: [github.com/pelinssbnc](https://github.com/pelinssbnc)  
 - LinkedIn: [linkedin.com/in/pelinssabanci](https://linkedin.com/in/pelinssabanci)
